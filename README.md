@@ -1,549 +1,660 @@
+# 🧠 AI Student Stress Prediction & Recommendation System
 
-# 🧠 AI Student Stress Prediction & Medical Recommendation System
-
-<div align="center">
-
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+::: {align="center"}
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-![Machine Learning](https://img.shields.io/badge/AI-Machine%20Learning-purple?style=for-the-badge)
-![Authentication](https://img.shields.io/badge/Auth-JWT-black?style=for-the-badge)
-![Project](https://img.shields.io/badge/Type-Full--Stack%20ML%20Application-success?style=for-the-badge)
+**A machine learning-powered platform for student stress assessment and
+general well-being recommendations.**
 
-**Machine Learning-Based Student Stress Assessment & Recommendation Platform**
+The system analyzes questionnaire responses related to academic
+workload, lifestyle, behavior, and psychological factors. A Logistic
+Regression classification model, trained using a dataset of **1,000+
+student records**, predicts a stress category and presents relevant
+informational recommendations through an interactive application.
+:::
 
-An end-to-end machine learning and full-stack web application designed to assess student stress levels using academic, behavioral, lifestyle, and psychological survey responses. The system uses a Logistic Regression classification model trained on data from **1,000+ students** to predict stress categories and provide relevant health, psychological, and lifestyle recommendations.
-
-</div>
-
----
+------------------------------------------------------------------------
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Project Objectives](#project-objectives)
-- [Dataset](#dataset)
-- [Technology Stack](#technology-stack)
-- [System Workflow](#system-workflow)
-- [Application Architecture](#application-architecture)
-- [Machine Learning Approach](#machine-learning-approach)
-- [Project Structure](#project-structure)
-- [Installation and Setup](#installation-and-setup)
-- [Running the Application](#running-the-application)
-- [Learning Outcomes](#learning-outcomes)
-- [Future Enhancements](#future-enhancements)
-- [Disclaimer](#disclaimer)
+-   [Overview](#overview)
+-   [Problem Statement](#problem-statement)
+-   [Project Objectives](#project-objectives)
+-   [Key Features](#key-features)
+-   [Dataset](#dataset)
+-   [Technology Stack](#technology-stack)
+-   [How It Works](#how-it-works)
+-   [Application Architecture](#application-architecture)
+-   [Machine Learning Approach](#machine-learning-approach)
+-   [Project Structure](#project-structure)
+-   [Installation and Setup](#installation-and-setup)
+-   [Running the Application](#running-the-application)
+-   [Learning Outcomes](#learning-outcomes)
+-   [Future Improvements](#future-improvements)
+-   [Disclaimer](#disclaimer)
 
----
+------------------------------------------------------------------------
 
 ## Overview
 
-The **AI Student Stress Prediction & Medical Recommendation System** is a machine learning-based platform that helps students assess their stress levels through a structured questionnaire.
+The **AI Student Stress Prediction & Recommendation System** is an
+end-to-end machine learning application designed to help students
+understand their reported stress indicators through a structured
+questionnaire.
 
-The application analyzes different factors that may contribute to student stress, including academic workload, sleeping habits, social interactions, physical activity, financial concerns, and psychological indicators.
+Students provide information about factors such as:
 
-A trained **Logistic Regression classification model** processes the submitted responses and predicts one of four stress categories:
+-   Academic workload and examination pressure
+-   Sleeping habits and daily routines
+-   Physical activity and screen time
+-   Social support and living conditions
+-   Financial concerns and other relevant factors
 
-- 🟢 Normal
-- 🟡 Low Stress
-- 🟠 Moderate Stress
-- 🔴 High Stress
+The submitted responses are processed and passed to a trained **Logistic
+Regression** model. The model predicts one of four configured stress
+categories:
 
-Based on the predicted category, the system provides relevant recommendations related to general health, psychological well-being, and lifestyle management.
+  Category             Meaning
+  -------------------- ------------------------------------------------------
+  🟢 Normal            Responses are classified within the normal category.
+  🟡 Low Stress        Responses indicate a relatively low stress category.
+  🟠 Moderate Stress   Responses indicate a moderate stress category.
+  🔴 High Stress       Responses indicate a higher stress category.
 
-Beyond machine learning, the project integrates a complete application workflow using Streamlit, FastAPI, JWT authentication, and MongoDB.
+After prediction, the application displays general health, psychological
+well-being, and lifestyle recommendations associated with the predicted
+category.
 
-The project demonstrates how machine learning models can be integrated into a full-stack application to transform survey data into understandable predictions and actionable informational recommendations.
+The project combines machine learning with application development by
+integrating a Streamlit interface, FastAPI backend, JWT-based
+authentication, and MongoDB storage.
+
+## Problem Statement
+
+Students may experience stress due to a combination of academic,
+personal, social, and lifestyle factors. However, these factors can be
+difficult to assess together without a structured process.
+
+This project provides a questionnaire-based platform that analyzes
+selected student responses, classifies them into a stress category using
+a machine learning model, and presents general recommendations that may
+help students consider healthier routines and appropriate support.
+
+The system is an educational assessment aid; it is not intended to
+diagnose or treat a medical or psychological condition.
+
+## Project Objectives
+
+The main objectives are to:
+
+-   Apply supervised machine learning to student questionnaire data.
+-   Build a multi-class classification model using Logistic Regression.
+-   Process academic, lifestyle, behavioral, and psychological input
+    features.
+-   Present model predictions in a clear and understandable format.
+-   Provide category-based informational recommendations.
+-   Develop a full-stack application around a trained machine learning
+    model.
+-   Implement user authentication and individual assessment history.
+-   Integrate the frontend, backend API, model, and database into one
+    workflow.
 
 ## Key Features
 
 ### 1. Student Stress Assessment
 
-- **Comprehensive Questionnaire:** Collects information about academic workload, sleeping habits, social interactions, physical activity, financial concerns, and other stress-related factors.
-- **Multi-Factor Assessment:** Evaluates academic, behavioral, lifestyle, and psychological indicators.
-- **Structured Input Processing:** Processes questionnaire responses and prepares features for machine learning predictions.
+-   **Structured questionnaire:** Collects responses about academic,
+    lifestyle, behavioral, and psychological factors.
+-   **Multi-factor input:** Considers several aspects of student life
+    rather than relying on a single indicator.
+-   **Input processing:** Prepares questionnaire responses in the format
+    expected by the trained model.
 
-### 2. Machine Learning-Based Prediction
+### 2. Machine Learning Prediction
 
-- **Logistic Regression:** Uses a trained Scikit-Learn classification model to predict student stress categories.
-- **Multi-Class Classification:** Classifies students into four different stress categories.
-- **Prediction Results:** Displays the predicted stress category based on submitted questionnaire responses.
-- **Model Evaluation:** Uses machine learning preprocessing and evaluation techniques to assess classification performance.
+-   **Logistic Regression:** Uses a Scikit-learn classification model to
+    predict a stress category.
+-   **Multi-class classification:** Supports four configured output
+    categories.
+-   **Prediction display:** Presents the predicted category to the
+    student.
+-   **Model evaluation:** Supports evaluation of the trained model using
+    appropriate classification metrics.
 
-### 3. Personalized Recommendations
+### 3. Recommendation System
 
-- **Medical Recommendations:** Provides general health-related guidance based on the predicted stress category.
-- **Psychological Recommendations:** Suggests relevant stress-management and mental well-being practices.
-- **Lifestyle Recommendations:** Provides guidance related to sleep, physical activity, daily routines, and healthy habits.
-- **Category-Based Suggestions:** Selects relevant recommendations according to the predicted stress category.
+-   **Category-based recommendations:** Selects suggestions according to
+    the predicted stress category.
+-   **Lifestyle guidance:** Provides general suggestions related to
+    sleep, activity, and daily routines.
+-   **Well-being guidance:** Presents general stress-management and
+    psychological well-being suggestions.
+-   **Health information:** Displays general informational guidance, not
+    medical prescriptions or diagnoses.
 
 ### 4. Authentication and User Management
 
-- **User Registration:** Allows students to create personal accounts.
-- **Secure Login:** Implements authentication using JSON Web Tokens (JWT).
-- **Authorization:** Protects authenticated application functionality.
-- **Assessment History:** Stores previous assessment records and prediction results for individual users.
+-   **User registration:** Allows students to create an account.
+-   **Secure login:** Uses JSON Web Tokens (JWT) for authentication.
+-   **Protected functionality:** Restricts authenticated features to
+    authorized users.
+-   **Assessment history:** Stores assessment records and prediction
+    results for later review.
 
-### 5. Interactive Web Dashboard
+### 5. Interactive Dashboard
 
-- **Streamlit Interface:** Provides an interactive and user-friendly web application.
-- **Prediction Dashboard:** Displays stress prediction results and corresponding recommendations.
-- **Assessment History:** Allows users to review previous stress assessments.
-- **Data Visualization:** Presents relevant assessment information through visual elements.
+-   **Streamlit interface:** Provides the user-facing application.
+-   **Prediction results:** Displays the predicted category and related
+    recommendations.
+-   **Assessment history:** Allows users to review previous assessments.
+-   **Visual presentation:** Uses dashboard elements to make assessment
+    information easier to understand.
 
----
-
-## Project Objectives
-
-The primary objective of this project is to develop a machine learning-based system that helps students assess their stress levels using different academic and personal indicators.
-
-The project focuses on:
-
-- Applying supervised machine learning to student survey data.
-- Implementing Logistic Regression for multi-class classification.
-- Identifying patterns associated with different stress categories.
-- Transforming model predictions into understandable recommendations.
-- Building a full-stack application around a trained machine learning model.
-- Implementing authentication and individual assessment history.
-- Integrating frontend, backend, machine learning, and database components.
+------------------------------------------------------------------------
 
 ## Dataset
 
-The project uses a dataset containing responses from **1,000+ students**, covering multiple factors that may contribute to academic and personal stress.
+The project uses a dataset containing **1,000+ student records**. It
+includes questionnaire-related features that represent different factors
+potentially associated with student stress.
 
-The dataset includes different categories of features to help the machine learning model identify patterns associated with student stress levels.
+### Dataset Feature Categories
 
-### Dataset Categories
+#### Academic Factors
 
-#### 📚 Academic Factors
+-   Daily study hours
+-   Assignment workload
+-   Examination pressure
+-   Perceived academic performance
 
-- Daily study hours.
-- Assignment workload.
-- Examination pressure.
-- Perceived academic performance.
+#### Lifestyle Factors
 
-#### 🌱 Lifestyle Factors
+-   Average sleeping hours
+-   Physical activity frequency
+-   Daily screen time
 
-- Average sleeping hours.
-- Physical activity frequency.
-- Daily screen time.
+#### Psychological and Environmental Factors
 
-#### 🧠 Psychological and Environmental Factors
+-   Social support
+-   Financial concerns
+-   Living conditions
 
-- Social support.
-- Financial concerns.
-- Living conditions.
+### Data Preparation Workflow
 
-### Dataset Processing
+The dataset is prepared before model training. The general workflow
+includes:
 
-The collected dataset is processed before being used for machine learning prediction.
+1.  Load and inspect the dataset.
+2.  Identify missing, inconsistent, or invalid values.
+3.  Clean and prepare the input features.
+4.  Separate the input features from the target labels.
+5.  Split the data into training and testing sets.
+6.  Train the Logistic Regression classifier.
+7.  Evaluate the model using suitable classification metrics.
+8.  Save and integrate the trained model into the application.
 
-The general workflow includes:
-
-1. Loading and inspecting the dataset.
-2. Identifying missing or inconsistent values.
-3. Cleaning and preparing the dataset.
-4. Processing relevant input features.
-5. Preparing training and testing data.
-6. Training the Logistic Regression classification model.
-7. Evaluating model performance.
-8. Using the trained model to predict student stress categories.
-
----
+> **Dataset note:** The feature names and preparation steps above
+> describe the project at a high level. Update them if your final
+> dataset uses different columns or preprocessing steps.
 
 ## Technology Stack
 
-The application combines frontend development, backend API services, machine learning, data processing, and database technologies.
+  -----------------------------------------------------------------------
+  Area                    Technology              Purpose
+  ----------------------- ----------------------- -----------------------
+  Programming Language    Python                  Main language for
+                                                  machine learning and
+                                                  application
+                                                  development.
 
-### Frontend
+  Frontend                Streamlit               Builds the
+                                                  questionnaire,
+                                                  dashboard, and
+                                                  prediction interface.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
-</p>
+  Backend                 FastAPI                 Provides REST API
+                                                  endpoints and
+                                                  application services.
 
-| Technology | Purpose |
-|---|---|
-| Streamlit | Builds the interactive web interface for questionnaires, prediction results, visualizations, and recommendation dashboards. |
+  Machine Learning        Scikit-learn            Implements Logistic
+                                                  Regression and model
+                                                  evaluation.
 
-### Backend and API
+  Data Processing         Pandas                  Supports data loading,
+                                                  cleaning, and
+                                                  manipulation.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT" />
-</p>
+  Numerical Computing     NumPy                   Supports numerical
+                                                  operations and data
+                                                  processing.
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language for application logic, data processing, and backend development. |
-| FastAPI | Builds RESTful API endpoints and handles communication between frontend and backend components. |
-| JWT | Handles authentication, session management, and authorization. |
+  Database                MongoDB                 Stores user information
+                                                  and assessment history.
 
-### Machine Learning and Data Science
+  Authentication          JWT                     Supports token-based
+                                                  authentication and
+                                                  authorization.
+  -----------------------------------------------------------------------
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-Learn" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
-</p>
+------------------------------------------------------------------------
 
-| Technology | Purpose |
-|---|---|
-| Scikit-Learn | Implements Logistic Regression, preprocessing, and model evaluation. |
-| Pandas | Handles dataset manipulation, data cleaning, and exploratory data analysis. |
-| NumPy | Supports numerical computations and data processing operations. |
-| TensorFlow / Keras | Supports supplementary data processing and feature extraction workflows, if used in the implementation. |
+## How It Works
 
-### Database
+The application follows an end-to-end process from user authentication
+to prediction and result storage.
 
-<p align="left">
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-</p>
-
-| Technology | Purpose |
-|---|---|
-| MongoDB | Stores user registration records, authentication-related information, assessment history, and previous prediction results. |
-
----
-
-## System Workflow
-
-The application follows a structured workflow that connects student questionnaire responses with machine learning predictions and personalized recommendations.
-
-### End-to-End Workflow
-
-```text
-          Student Registration / Login
-                       |
-                       v
-              Authentication (JWT)
-                       |
-                       v
-              Stress Assessment
-                       |
-                       v
-              Questionnaire Input
-                       |
-                       v
-                Data Processing
-                       |
-                       v
-              Logistic Regression
-                       |
-                       v
-               Stress Prediction
-                       |
-             +---------+---------+
-             |         |         |
-             v         v         v
-           Normal    Moderate   High
-             |         |         |
-             +---------+---------+
-                       |
-                       v
-             Recommendation System
-                       |
-                       v
-              Display Results
-                       |
-                       v
-              Save Assessment
-                       |
-                       v
+``` text
+                 Student
+                    |
+                    v
+           Register / Log In
+                    |
+                    v
+          JWT Authentication
+                    |
+                    v
+          Complete Questionnaire
+                    |
+                    v
+            Submit Responses
+                    |
+                    v
+          FastAPI Backend
+                    |
+                    v
+          Input Preprocessing
+                    |
+                    v
+       Logistic Regression Model
+                    |
+                    v
+          Predicted Category
+                    |
+                    v
+        Recommendation Selection
+                    |
+                    v
+       Display Results in Streamlit
+                    |
+                    v
+         Save Assessment Record
+                    |
+                    v
                  MongoDB
 ```
 
-### Step-by-Step Process
+### Workflow Explanation
 
-**1. User Registration and Login**
-
-Students create an account and authenticate using JWT-based authentication.
-
-**2. Stress Assessment**
-
-Authenticated students complete the stress assessment questionnaire by providing information about their academic, lifestyle, and psychological factors.
-
-**3. Data Processing**
-
-The submitted questionnaire responses are processed and converted into the appropriate input features required by the trained machine learning model.
-
-**4. Stress Prediction**
-
-The trained Logistic Regression model analyzes the submitted features and predicts the student's stress category.
-
-**5. Recommendation Generation**
-
-The system selects relevant health, psychological, and lifestyle recommendations according to the predicted category.
-
-**6. Result Presentation**
-
-The prediction results and corresponding recommendations are displayed through the Streamlit dashboard.
-
-**7. Assessment Storage**
-
-The assessment records and prediction results are stored in MongoDB for future reference.
-
----
+1.  **Registration and login:** A student creates an account or logs in.
+    The application uses JWT-based authentication for protected
+    operations.
+2.  **Questionnaire completion:** The student submits responses about
+    relevant academic, lifestyle, and personal factors.
+3.  **Backend processing:** FastAPI receives the submitted data and
+    prepares it for prediction.
+4.  **Model prediction:** The trained Logistic Regression model predicts
+    one of the configured stress categories.
+5.  **Recommendation selection:** The application selects general
+    recommendations associated with the predicted category.
+6.  **Result display:** Streamlit presents the prediction and
+    recommendations to the student.
+7.  **Record storage:** The application stores the assessment and
+    prediction result in MongoDB for future reference.
 
 ## Application Architecture
 
-The application is organized into different layers to separate user interaction, backend processing, machine learning prediction, and data storage.
+The system separates the user interface, backend services, machine
+learning functionality, and database operations.
 
-```text
-              ┌──────────────────────────┐
-              │       Student/User       │
-              └────────────┬─────────────┘
-                           |
-                           v
-              ┌──────────────────────────┐
-              │    Streamlit Frontend    │
-              │                          │
-              │  Questionnaire           │
-              │  Dashboard               │
-              │  Prediction Results      │
-              │  Recommendations         │
-              └────────────┬─────────────┘
-                           |
-                           v
-              ┌──────────────────────────┐
-              │      FastAPI Backend     │
-              │                          │
-              │  REST API Endpoints      │
-              │  JWT Authentication      │
-              │  Application Logic       │
-              └────────────┬─────────────┘
-                           |
-                 ┌─────────┴─────────┐
-                 |                   |
-                 v                   v
-       ┌──────────────────┐  ┌──────────────────┐
-       │ Machine Learning │  │     MongoDB      │
-       │                  │  │                  │
-       │ Data Processing  │  │ User Records     │
-       │ Logistic         │  │ Assessment       │
-       │ Regression       │  │ History          │
-       │ Stress Prediction│  │ Prediction Data  │
-       └──────────────────┘  └──────────────────┘
+``` text
+                   ┌──────────────────────┐
+                   │      Student/User    │
+                   └──────────┬───────────┘
+                              |
+                              v
+                   ┌──────────────────────┐
+                   │  Streamlit Frontend  │
+                   │                      │
+                   │  Questionnaire      │
+                   │  Dashboard           │
+                   │  Prediction Results  │
+                   │  Recommendations     │
+                   └──────────┬───────────┘
+                              |
+                              v
+                   ┌──────────────────────┐
+                   │    FastAPI Backend   │
+                   │                      │
+                   │  REST API Endpoints  │
+                   │  JWT Authentication │
+                   │  Application Logic   │
+                   └──────────┬───────────┘
+                              |
+                 ┌────────────┴────────────┐
+                 |                         |
+                 v                         v
+       ┌────────────────────┐    ┌────────────────────┐
+       │ Machine Learning   │    │      MongoDB       │
+       │                    │    │                    │
+       │ Input Processing   │    │ User Records       │
+       │ Logistic Regression│    │ Assessment History │
+       │ Stress Prediction  │    │ Prediction Records │
+       └────────────────────┘    └────────────────────┘
 ```
 
-### Architecture Responsibilities
+### Component Responsibilities
 
-| Component | Responsibility |
-|---|---|
-| Streamlit | Handles user interaction and displays results. |
-| FastAPI | Provides backend services and REST API endpoints. |
-| JWT | Manages authentication and authorization. |
-| Machine Learning Model | Predicts student stress categories. |
-| Recommendation System | Selects recommendations based on predicted categories. |
-| MongoDB | Stores user information and assessment history. |
+  -----------------------------------------------------------------------
+  Component                           Responsibility
+  ----------------------------------- -----------------------------------
+  Streamlit                           Collects user responses and
+                                      displays predictions and
+                                      recommendations.
 
----
+  FastAPI                             Handles API requests and
+                                      coordinates backend operations.
+
+  JWT                                 Supports authentication and
+                                      authorization.
+
+  Machine Learning Model              Classifies questionnaire responses
+                                      into a stress category.
+
+  Recommendation Logic                Selects recommendations based on
+                                      the predicted category.
+
+  MongoDB                             Stores user records and assessment
+                                      history.
+  -----------------------------------------------------------------------
+
+------------------------------------------------------------------------
 
 ## Machine Learning Approach
 
-The project uses **Logistic Regression**, a supervised machine learning algorithm, to classify student stress levels.
+The project uses **Logistic Regression**, a supervised machine learning
+algorithm, for multi-class classification.
 
-### Classification Categories
+### Prediction Classes
 
-The model predicts one of the following four categories:
+The model is configured to predict one of four classes:
 
-| Category | Description |
-|---|---|
-| Normal | Responses fall within the normal stress category. |
-| Low Stress | Responses indicate a relatively low level of stress. |
-| Moderate Stress | Responses indicate a moderate level of stress. |
-| High Stress | Responses indicate a higher level of stress. |
+-   Normal
+-   Low Stress
+-   Moderate Stress
+-   High Stress
 
-### Model Workflow
+### Model Development Workflow
 
-1. Load the student dataset.
-2. Prepare input features and target labels.
-3. Clean and preprocess the data.
-4. Split the dataset into training and testing sets.
-5. Train the Logistic Regression model.
-6. Generate predictions using the trained model.
-7. Evaluate classification performance.
-8. Integrate the trained model into the backend application.
+1.  Load the student dataset.
+2.  Identify input features and target labels.
+3.  Clean and preprocess the data.
+4.  Divide the dataset into training and testing sets.
+5.  Train the Logistic Regression classifier.
+6.  Generate predictions on the test data.
+7.  Evaluate classification performance.
+8.  Integrate the trained model into the backend application.
 
-The trained model is used by the backend to process new questionnaire submissions and generate predictions.
+### Model Evaluation
 
----
+Model performance should be assessed using more than accuracy alone.
+Suitable classification metrics include:
+
+-   **Accuracy:** Overall proportion of correct predictions.
+-   **Precision:** How many predictions for a class were correct.
+-   **Recall:** How many actual records in a class were identified
+    correctly.
+-   **F1-score:** A combined measure of precision and recall.
+-   **Confusion matrix:** Shows correct and incorrect predictions for
+    each class.
+
+> Add your actual test-set results here when available. Avoid reporting
+> performance values unless they have been measured on a held-out test
+> set.
+
+------------------------------------------------------------------------
+
+## Project Structure
+
+The exact file and folder names may differ depending on your
+implementation. A possible structure is shown below:
+
+``` text
+student-stress-prediction/
+│
+├── backend/
+│   ├── main.py
+│   ├── routes/
+│   ├── models/
+│   ├── services/
+│   └── database/
+│
+├── frontend/
+│   └── app.py
+│
+├── ml/
+│   ├── dataset/
+│   ├── notebooks/
+│   ├── preprocessing.py
+│   ├── train.py
+│   └── saved_model/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+This is an illustrative structure, not a claim about the repository's
+current files. Adjust it to match the actual project before publishing.
+
+------------------------------------------------------------------------
 
 ## Installation and Setup
 
-Follow these steps to set up the project locally.
+Follow the steps below to run the project locally.
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Make sure you have the following installed:
 
-- Python 3.10 or higher.
-- Pip package manager.
-- Virtual environment.
-- MongoDB.
-- Git.
+-   Python 3.10 or higher
+-   pip
+-   Git
+-   MongoDB
+-   A virtual environment tool (included with standard Python
+    installations)
 
 ### 1. Clone the Repository
 
-```bash
+``` bash
 git clone <repository-url>
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Open the Project Directory
 
-```bash
+``` bash
 cd <project-folder>
 ```
 
 ### 3. Create a Virtual Environment
 
-```bash
+``` bash
 python -m venv venv
 ```
 
 ### 4. Activate the Virtual Environment
 
-**Windows:**
+**Windows**
 
-```bash
+``` bash
 venv\Scripts\activate
 ```
 
-**Linux / macOS:**
+**Linux / macOS**
 
-```bash
+``` bash
 source venv/bin/activate
 ```
 
 ### 5. Install Dependencies
 
-If the project contains a `requirements.txt` file:
+If the repository includes a `requirements.txt` file:
 
-```bash
+``` bash
 pip install -r requirements.txt
 ```
 
-Alternatively, install the main dependencies individually:
+Otherwise, install the packages required by your implementation:
 
-```bash
-pip install streamlit fastapi uvicorn scikit-learn pandas numpy tensorflow pymongo python-jose passlib
+``` bash
+pip install streamlit fastapi uvicorn scikit-learn pandas numpy pymongo python-jose passlib
 ```
+
+> Install only the packages your project actually uses. Authentication
+> libraries and their required extras may vary depending on your
+> implementation.
 
 ### 6. Configure MongoDB
 
-Make sure MongoDB is running and configure the database connection according to your project configuration.
+Make sure MongoDB is running and configure the database connection using
+the settings expected by your application.
+
+Do not commit database credentials, secret keys, or other sensitive
+configuration values to a public repository.
 
 ### 7. Start the FastAPI Backend
 
-```bash
+Run the command from the directory containing your FastAPI application:
+
+``` bash
 uvicorn main:app --reload
 ```
 
-Replace `main:app` with your actual FastAPI application module and instance if they have different names.
+If your application module or FastAPI instance has a different name,
+replace `main:app` accordingly.
 
-Access the interactive API documentation at:
+The API documentation is normally available at:
 
-```text
+``` text
 http://127.0.0.1:8000/docs
 ```
 
 ### 8. Start the Streamlit Frontend
 
-Open another terminal, activate the virtual environment, and run:
+Open a second terminal, activate the virtual environment, and run:
 
-```bash
+``` bash
 streamlit run app.py
 ```
 
-Replace `app.py` with your actual Streamlit entry-point filename if it is different.
+Replace `app.py` with your actual Streamlit entry-point filename if
+necessary.
 
-The application will be available at:
+The Streamlit application is normally available at:
 
-```text
+``` text
 http://localhost:8501
 ```
 
----
+------------------------------------------------------------------------
 
 ## Learning Outcomes
 
-Through this project, I gained practical experience in:
+This project provided practical experience across machine learning and
+full-stack application development.
 
-### Machine Learning
+### Machine Learning and Data Science
 
-- Developing classification models using Scikit-Learn.
-- Understanding Logistic Regression for multi-class classification.
-- Performing data cleaning and preprocessing using Pandas and NumPy.
-- Working with survey datasets and multiple input features.
-- Training machine learning models and generating predictions.
-- Evaluating classification performance.
+-   Building a supervised classification model using Scikit-learn.
+-   Applying Logistic Regression to a multi-class classification
+    problem.
+-   Cleaning and preparing data with Pandas and NumPy.
+-   Working with structured questionnaire data.
+-   Training, testing, and evaluating a machine learning model.
+-   Integrating a trained model into an application workflow.
 
 ### Backend Development
 
-- Building RESTful APIs using FastAPI.
-- Connecting frontend applications with backend services.
-- Implementing JWT-based authentication and authorization.
-- Organizing application logic into separate components.
+-   Building REST APIs using FastAPI.
+-   Handling requests between frontend and backend components.
+-   Implementing JWT-based authentication and authorization.
+-   Separating API routes and application responsibilities.
 
 ### Database Management
 
-- Integrating MongoDB with a Python application.
-- Storing user registration information.
-- Managing assessment records and prediction history.
+-   Connecting a Python application to MongoDB.
+-   Managing user records.
+-   Storing assessment results and prediction history.
 
 ### Full-Stack Integration
 
-- Developing interactive dashboards using Streamlit.
-- Connecting machine learning predictions with a web application.
-- Integrating frontend, backend, model, and database components.
-- Presenting prediction results and recommendations through an interactive interface.
+-   Building an interactive interface with Streamlit.
+-   Connecting frontend components to backend APIs.
+-   Integrating machine learning predictions into a web application.
+-   Presenting results and recommendations in a user-friendly format.
 
----
+## Future Improvements
 
-## Future Enhancements
+Potential improvements include:
 
-The project can be extended with additional features to improve its functionality and reliability.
+-   **Model comparison:** Evaluate Logistic Regression against models
+    such as Random Forest, Support Vector Machines, and Decision Trees.
+-   **Hyperparameter tuning:** Search for suitable model parameters
+    using a controlled validation process.
+-   **Cross-validation:** Estimate model performance more reliably
+    across different data splits.
+-   **Explainable predictions:** Show which input factors contributed
+    most to a prediction, where supported by the model and methodology.
+-   **Historical trend analysis:** Visualize changes across a user's
+    previous assessments.
+-   **Enhanced dashboard:** Add clearer visual summaries and
+    comparisons.
+-   **Recommendation improvements:** Review and expand recommendations
+    using reliable, evidence-based sources.
+-   **Model monitoring:** Track prediction patterns and evaluate whether
+    model performance changes over time.
 
-- **Advanced Machine Learning Models:** Experiment with Random Forest, Support Vector Machines, Decision Trees, and other classification algorithms.
-- **Hyperparameter Optimization:** Experiment with model parameters to improve classification performance.
-- **Cross-Validation:** Use cross-validation for more reliable model evaluation.
-- **Confusion Matrix:** Analyze correct and incorrect predictions for individual stress categories.
-- **Historical Trend Analysis:** Provide visual comparisons of previous assessment results.
-- **Enhanced Dashboard:** Introduce additional charts and insights into student stress-related factors.
-- **Improved Recommendations:** Expand the recommendation system with more contextual and evidence-based guidance.
-- **Model Monitoring:** Track model performance and identify changes in prediction patterns.
-
----
+------------------------------------------------------------------------
 
 ## Disclaimer
 
-This project is developed for **educational and research purposes**.
+This project is developed for **educational and research purposes
+only**.
 
-Its predictions are based on questionnaire responses and machine learning classification. They should not be considered a medical diagnosis or a clinically validated assessment of psychological health.
+The system generates predictions from questionnaire responses using a
+machine learning classification model. These predictions are not medical
+diagnoses and should not be treated as clinically validated assessments
+of mental or physical health.
 
-The recommendations are intended for general informational purposes and do not replace professional medical or psychological advice.
+The recommendations are general informational suggestions. They do not
+replace professional medical or psychological advice, diagnosis, or
+treatment.
 
-Students experiencing significant or persistent stress should seek guidance from qualified healthcare professionals.
+Anyone experiencing significant or persistent stress should consider
+seeking support from a qualified healthcare or mental health
+professional.
 
----
+------------------------------------------------------------------------
 
-## About the Project
+## About
 
-The **AI Student Stress Prediction & Medical Recommendation System** is an end-to-end machine learning and full-stack development project that combines data science, classification algorithms, backend API development, authentication, and database integration.
+The **AI Student Stress Prediction & Recommendation System** brings
+together machine learning, data processing, backend API development,
+authentication, database integration, and interactive dashboard
+development.
 
-It demonstrates how machine learning can be integrated into a practical web application to analyze survey responses, generate predictions, and present relevant recommendations through an interactive platform.
+It demonstrates an end-to-end application workflow in which structured
+student responses are processed by a trained classification model,
+converted into understandable prediction results, and paired with
+relevant informational recommendations.
 
----
+::: {align="center"}
+**Built with Python, Machine Learning, FastAPI, Streamlit, and
+MongoDB.**
 
-<div align="center">
-
-**Built with Python, Machine Learning & FastAPI 🧠**
-
-*Combining AI and Software Engineering to Explore Student Well-Being.*
-
-</div>
+*Exploring how machine learning can support student well-being through
+data-driven insights.*
+:::
