@@ -46,16 +46,16 @@ Students experience different levels of stress due to academic workload, examina
 
 This project uses a structured questionnaire to collect student information and applies a **Logistic Regression classification model** trained on a dataset containing **1,000+ student records**.
 
-The model classifies questionnaire responses into four predefined categories:
+The system classifies student responses into four predefined categories:
 
 - Normal
 - Low Stress
 - Moderate Stress
 - High Stress
 
-Based on the predicted category, the system provides general lifestyle and well-being recommendations to help students understand potential stress indicators and identify areas where healthier habits may be beneficial.
+Based on the predicted category, the application provides general lifestyle and well-being recommendations to help students understand potential stress indicators and identify areas where healthier habits may be beneficial.
 
-The application combines machine learning, backend API development, authentication, database management, and interactive visualization into one integrated platform.
+The application combines machine learning, backend API development, authentication, database management, and interactive visualization into an integrated platform.
 
 ### Key Highlights
 
@@ -108,13 +108,13 @@ The system provides an integrated platform that:
 5. Provides general recommendations based on the predicted category.
 6. Maintains assessment history for future reference.
 
-The main objective is to demonstrate how machine learning can be integrated into a practical application to support student well-being awareness.
+The primary goal is to demonstrate how machine learning can be integrated into a practical application to support student well-being awareness.
 
 ---
 
 ## 🎯 Project Objectives
 
-The primary objectives of this project include:
+The main objectives of this project include:
 
 - Develop a supervised machine learning model for student stress classification.
 - Implement multi-class classification using Logistic Regression.
@@ -259,7 +259,7 @@ The project uses Python-based technologies to develop the machine learning model
 | Database | MongoDB | User records and assessment history |
 | Authentication | JWT | Authentication and authorization |
 
-### Main Technologies
+### Technology Badges
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
@@ -284,48 +284,48 @@ MongoDB is used to manage user information and assessment records.
 ### High-Level Architecture
 
 ```text
-                 ┌─────────────────────────┐
-                 │                         │
-                 │      Student/User       │
-                 │                         │
-                 └────────────┬────────────┘
-                              │
-                              ▼
-                 ┌─────────────────────────┐
-                 │                         │
-                 │    Streamlit Frontend   │
-                 │                         │
-                 │  - Questionnaire        │
-                 │  - Dashboard            │
-                 │  - Prediction Results   │
-                 │  - Recommendations      │
-                 │                         │
-                 └────────────┬────────────┘
-                              │
-                              ▼
-                 ┌─────────────────────────┐
-                 │                         │
-                 │     FastAPI Backend     │
-                 │                         │
-                 │  - REST APIs             │
-                 │  - Authentication       │
-                 │  - Request Handling     │
-                 │  - Application Logic    │
-                 │                         │
-                 └────────────┬────────────┘
-                              │
-                  ┌───────────┴───────────┐
-                  │                       │
-                  ▼                       ▼
-        ┌──────────────────┐    ┌──────────────────┐
-        │                  │    │                  │
-        │ Machine Learning │    │     MongoDB      │
-        │                  │    │                  │
-        │ - Preprocessing  │    │ - User Records   │
-        │ - Logistic Reg.  │    │ - Assessments    │
-        │ - Classification │    │ - Prediction Data│
-        │                  │    │                  │
-        └──────────────────┘    └──────────────────┘
+                  ┌─────────────────────────┐
+                  │                         │
+                  │      Student/User       │
+                  │                         │
+                  └────────────┬────────────┘
+                               │
+                               ▼
+                  ┌─────────────────────────┐
+                  │                         │
+                  │    Streamlit Frontend   │
+                  │                         │
+                  │  - Questionnaire        │
+                  │  - Dashboard            │
+                  │  - Prediction Results   │
+                  │  - Recommendations      │
+                  │                         │
+                  └────────────┬────────────┘
+                               │
+                               ▼
+                  ┌─────────────────────────┐
+                  │                         │
+                  │     FastAPI Backend     │
+                  │                         │
+                  │  - REST APIs            │
+                  │  - Authentication      │
+                  │  - Request Handling    │
+                  │  - Application Logic   │
+                  │                         │
+                  └────────────┬────────────┘
+                               │
+                    ┌──────────┴───────────┐
+                    │                      │
+                    ▼                      ▼
+          ┌──────────────────┐   ┌──────────────────┐
+          │                  │   │                  │
+          │ Machine Learning │   │     MongoDB      │
+          │                  │   │                  │
+          │ - Preprocessing  │   │ - User Records   │
+          │ - Logistic Reg.  │   │ - Assessments    │
+          │ - Classification │   │ - Prediction Data│
+          │                  │   │                  │
+          └──────────────────┘   └──────────────────┘
 ```
 
 ### Component Responsibilities
@@ -348,43 +348,43 @@ The application follows a structured workflow, beginning with user authenticatio
 ### End-to-End Workflow
 
 ```text
-                  STUDENT
-                     │
-                     ▼
-              Register / Login
-                     │
-                     ▼
-             JWT Authentication
-                     │
-                     ▼
-           Complete Questionnaire
-                     │
-                     ▼
-              Submit Responses
-                     │
-                     ▼
-              FastAPI Backend
-                     │
-                     ▼
-               Input Processing
-                     │
-                     ▼
-          Logistic Regression Model
-                     │
-                     ▼
-              Stress Classification
-                     │
-                     ▼
-            Recommendation Selection
-                     │
-                     ▼
-               Display Results
-                     │
-                     ▼
-             Save Assessment Record
-                     │
-                     ▼
-                  MongoDB
+                   STUDENT
+                      │
+                      ▼
+                Register / Login
+                      │
+                      ▼
+               JWT Authentication
+                      │
+                      ▼
+             Complete Questionnaire
+                      │
+                      ▼
+                Submit Responses
+                      │
+                      ▼
+                FastAPI Backend
+                      │
+                      ▼
+                 Input Processing
+                      │
+                      ▼
+            Logistic Regression Model
+                      │
+                      ▼
+               Stress Classification
+                      │
+                      ▼
+             Recommendation Selection
+                      │
+                      ▼
+                Display Results
+                      │
+                      ▼
+              Save Assessment Record
+                      │
+                      ▼
+                    MongoDB
 ```
 
 ### Workflow Explanation
@@ -450,34 +450,34 @@ In this project, the algorithm analyzes questionnaire-related features and predi
              Student Dataset
                     │
                     ▼
-              Data Inspection
+               Data Inspection
                     │
                     ▼
-               Data Cleaning
+                Data Cleaning
                     │
                     ▼
-            Feature Preparation
+             Feature Preparation
                     │
                     ▼
-              Target Separation
+               Target Separation
                     │
                     ▼
-               Train-Test Split
+                Train-Test Split
                     │
                     ▼
-           Logistic Regression
+            Logistic Regression
                     │
                     ▼
-                Model Testing
+                 Model Testing
                     │
                     ▼
-              Model Evaluation
+               Model Evaluation
                     │
                     ▼
-               Model Saving
+                Model Saving
                     │
                     ▼
-          Application Integration
+           Application Integration
 ```
 
 ### Model Evaluation Metrics
@@ -637,7 +637,7 @@ Make sure MongoDB is installed and running.
 
 Configure the database connection according to the application's database settings.
 
-**Security reminders:**
+**Security Reminders:**
 
 - Do not upload database credentials to GitHub.
 - Do not expose JWT secret keys.
