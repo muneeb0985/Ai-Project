@@ -760,28 +760,6 @@ The project can be extended through additional machine learning capabilities and
 
 ---
 
-## ⚠️ Limitations and Disclaimer
-
-This project is developed for **educational and research purposes only**.
-
-The system uses machine learning to classify questionnaire responses into predefined categories. Its predictions are not medical diagnoses and should not be interpreted as clinically validated measurements of mental health.
-
-The recommendations are general informational suggestions and do not replace professional medical or psychological advice, diagnosis, or treatment.
-
-The reliability of predictions may depend on several factors, including:
-
-- Dataset quality and size.
-- Selection of input features.
-- Data preprocessing methods.
-- Model training methodology.
-- Distribution of the target categories.
-- Performance on unseen data.
-
-The system should not be used to judge a student's personality, academic ability, or overall mental well-being.
-
-Students experiencing significant or persistent stress should consider seeking support from qualified healthcare or mental health professionals.
-
----
 
 ## 👨‍💻 About the Project
 
