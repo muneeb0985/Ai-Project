@@ -1,3 +1,4 @@
+ 
 # 🧠 AI Student Stress Prediction & Recommendation System
 
 ### Machine Learning-Based Student Stress Classification and Well-Being Platform
@@ -40,38 +41,30 @@
 
 ## 📖 Overview
 
-The **AI Student Stress Prediction & Recommendation System** is a machine learning-based application designed to analyze student-related factors and predict their stress levels.
+The **AI Student Stress Prediction & Recommendation System** is a machine learning-based application that analyzes academic, lifestyle, and personal factors to predict student stress levels.
 
 The system uses a **Logistic Regression classification model** trained on a dataset containing more than **1,000 student records**.
 
-It considers different academic, lifestyle, and personal factors to classify students into four stress categories:
+It classifies student stress into four categories:
 
 - Normal
 - Low Stress
 - Moderate Stress
 - High Stress
 
-After predicting a stress category, the application provides general recommendations to help students improve their daily routines, manage academic responsibilities, and maintain healthier lifestyle habits.
+After generating a prediction, the application provides general recommendations based on the predicted category. These suggestions focus on areas such as time management, sleep routines, physical activity, and managing academic responsibilities.
 
-The project combines machine learning, backend development, frontend development, and database management into one application.
+The project combines machine learning, backend development, frontend development, database management, and user authentication in a single application.
 
-It uses:
-
-- **Scikit-learn** for machine learning and stress classification.
-- **FastAPI** for backend API development.
-- **Streamlit** for the interactive frontend.
-- **MongoDB** for storing user information and assessment history.
-- **JWT** for user authentication.
-
-### ✨ Key Highlights
+### Key Highlights
 
 - 🧠 Machine learning-based student stress classification.
 - 📊 Dataset containing more than 1,000 student records.
-- 🎯 Four-class stress prediction.
-- 📋 Structured student assessment questionnaire.
+- 🎯 Four-class stress prediction using Logistic Regression.
+- 📋 Structured questionnaire for student assessment.
 - 💡 Recommendations based on predicted stress categories.
 - 🔐 JWT-based user authentication.
-- 🗄️ MongoDB integration for user and assessment data.
+- 🗄️ MongoDB integration for user information and assessment history.
 - ⚡ FastAPI backend for application operations.
 - 🖥️ Interactive Streamlit dashboard.
 - 📚 Access to previous assessment records.
@@ -103,13 +96,13 @@ Factors such as academic workload, examination pressure, sleeping habits, screen
 
 Without a structured assessment system, students may find it difficult to understand how these factors relate to their stress levels.
 
-This project addresses the problem by developing a machine learning-based application that:
+This project addresses the problem by developing an application that:
 
 1. Collects information about academic, lifestyle, and personal factors.
 2. Analyzes the submitted information using a trained machine learning model.
 3. Predicts one of four stress categories.
 4. Provides general recommendations based on the predicted category.
-5. Maintains assessment records for future reference.
+5. Stores assessment records for future reference.
 
 **Main Goal:** Develop an accessible machine learning application that helps students understand their assessment results and become more aware of factors that may affect their well-being.
 
@@ -117,64 +110,63 @@ This project addresses the problem by developing a machine learning-based applic
 
 ## 💡 Proposed Solution
 
-The proposed system uses a structured student questionnaire to collect information about academic responsibilities, lifestyle habits, and personal circumstances.
+The system uses a structured questionnaire to collect information about students' academic responsibilities, lifestyle habits, and personal circumstances.
 
 The submitted information is sent to the FastAPI backend, where it is processed and passed to a trained Logistic Regression model.
 
-The model predicts one of four stress categories. Based on the predicted category, the application provides relevant general recommendations.
+The model predicts one of four stress categories. Based on the prediction, the application provides relevant general recommendations.
 
-The system also integrates JWT-based authentication and MongoDB to support user accounts and assessment history.
+The system also uses JWT-based authentication and MongoDB to support user accounts and assessment history.
 
 ### Solution Pipeline
 
 ```text
-          Student Information
-                  |
-                  v
-        Student Questionnaire
-                  |
-                  v
-           Data Submission
-                  |
-                  v
-           FastAPI Backend
-                  |
-                  v
-           Data Processing
-                  |
-                  v
-      Logistic Regression Model
-                  |
-                  v
-      Stress Category Prediction
-                  |
-                  v
-       Recommendation Generation
-                  |
-                  v
-         Streamlit Dashboard
-                  |
-                  v
-          Assessment History
+       Student Information
+               |
+               v
+      Student Questionnaire
+               |
+               v
+         Data Submission
+               |
+               v
+         FastAPI Backend
+               |
+               v
+         Data Processing
+               |
+               v
+    Logistic Regression Model
+               |
+               v
+    Stress Category Prediction
+               |
+               v
+     Recommendation Generation
+               |
+               v
+       Streamlit Dashboard
+               |
+               v
+        Assessment History
 ```
 
 ---
 
 ## ✨ Key Features
 
-### 🧠 1. Machine Learning-Based Stress Prediction
+### 1. 🧠 Machine Learning-Based Stress Prediction
 
 The application uses a supervised machine learning model to classify student stress levels.
 
 **Capabilities:**
-
 - Logistic Regression classification.
 - Analysis of multiple student-related factors.
 - Four stress prediction categories.
 - Training dataset containing more than 1,000 student records.
 - Automated prediction through the backend.
 
-### 📋 2. Student Assessment Questionnaire
+### 2. 📋 Student Assessment Questionnaire
 
 The system collects information related to different aspects of student life.
 
@@ -186,12 +178,11 @@ The system collects information related to different aspects of student life.
 
 The collected information is submitted to the backend for processing and prediction.
 
-### 💡 3. Recommendation System
+### 3. 💡 Recommendation System
 
 After predicting a stress category, the application provides general suggestions related to student well-being.
 
 **Recommendation Areas:**
-
 - Better time management.
 - Maintaining healthy sleep routines.
 - Regular physical activity.
@@ -199,33 +190,30 @@ After predicting a stress category, the application provides general suggestions
 - Managing academic responsibilities.
 - Building and maintaining social support.
 
-### 🔐 4. User Authentication
+### 4. 🔐 User Authentication
 
-The application implements JWT-based authentication to support user access.
+The application implements JWT-based authentication to support secure user access.
 
 **Capabilities:**
-
 - User registration.
 - User login.
 - JWT-based authentication.
 - Protected access to user-related functionality.
 
-### 🗄️ 5. MongoDB Database Integration
+### 5. 🗄️ MongoDB Database Integration
 
 MongoDB is used to manage application data.
 
 **Capabilities:**
-
 - Store user information.
 - Maintain student assessment history.
 - Support access to previous assessment records.
 
-### 📊 6. Interactive Dashboard
+### 6. 📊 Interactive Dashboard
 
 The Streamlit frontend provides an interface for interacting with the application.
 
 **Capabilities:**
-
 - Student assessment questionnaire.
 - Display predicted stress categories.
 - Present recommendations.
@@ -295,15 +283,15 @@ The backend handles incoming requests, authentication, prediction processing, an
               |   Database Operations     |
               +-------------+-------------+
                             |
-                 +----------+----------+
-                 |                     |
-                 v                     v
-       +--------------------+  +--------------------+
-       | MACHINE LEARNING   |  |      MONGODB       |
-       |                    |  |                    |
-       | Logistic Regression|  | User Information   |
-       | Stress Prediction  |  | Assessment History |
-       +--------------------+  +--------------------+
+                  +---------+---------+
+                  |                   |
+                  v                   v
+        +--------------------+  +--------------------+
+        | MACHINE LEARNING   |  |      MONGODB       |
+        |                    |  |                    |
+        | Logistic Regression|  | User Information   |
+        | Stress Prediction  |  | Assessment History |
+        +--------------------+  +--------------------+
 ```
 
 ### Component Responsibilities
@@ -350,38 +338,38 @@ The application follows a sequence of steps to process student information and g
 
 ```text
        User Registration / Login
-                  |
-                  v
+                 |
+                 v
         Student Questionnaire
-                  |
-                  v
+                 |
+                 v
            Submit Answers
-                  |
-                  v
+                 |
+                 v
            FastAPI Backend
-                  |
-                  v
+                 |
+                 v
           Process Features
-                  |
-                  v
+                 |
+                 v
       Logistic Regression Model
-                  |
-                  v
+                 |
+                 v
        Predicted Stress Level
-                  |
-                  v
+                 |
+                 v
       Generate Recommendations
-                  |
-                  v
+                 |
+                 v
         Display Results in UI
-                  |
-                  v
+                 |
+                 v
          Store Assessment
-                  |
-                  v
+                 |
+                 v
           MongoDB Database
-                  |
-                  v
+                 |
+                 v
          Assessment History
 ```
 
@@ -397,7 +385,7 @@ The model learns relationships between student-related input factors and their c
 
 Although its name contains the word "Regression", Logistic Regression is commonly used for classification problems.
 
-Since this application predicts four possible categories, it performs a **multi-class classification task**.
+Since the application predicts four possible categories, it performs a **multi-class classification task**.
 
 ### Prediction Categories
 
@@ -422,7 +410,7 @@ The model considers different student-related factors.
 
 Logistic Regression estimates the probability of an input belonging to a particular class.
 
-For a multi-class classification problem, the model can calculate probabilities for all four stress categories and select the category with the highest predicted probability.
+For a multi-class classification problem, the model calculates probabilities for the available stress categories and selects the category with the highest predicted probability.
 
 The general Softmax function used for multi-class probability estimation is:
 
@@ -431,8 +419,7 @@ P(y=k \mid x) =
 \frac{e^{z_k}}{\sum_{j=1}^{K}e^{z_j}}
 \]
 
-Where:
-
+**Where:**
 - \(P(y=k \mid x)\) is the probability of belonging to class \(k\).
 - \(z_k\) is the model score for class \(k\).
 - \(K\) is the total number of classes.
@@ -446,31 +433,31 @@ The predicted category is selected based on the highest probability.
           STUDENT DATASET
                  |
                  v
-            DATA LOADING
+             DATA LOADING
                  |
                  v
-      DATA INSPECTION AND CLEANING
+       DATA INSPECTION AND CLEANING
                  |
                  v
-         FEATURE PREPARATION
+          FEATURE PREPARATION
                  |
                  v
-      TARGET VARIABLE SEPARATION
+       TARGET VARIABLE SEPARATION
                  |
                  v
-           TRAIN-TEST SPLIT
+             TRAIN-TEST SPLIT
                  |
                  v
-     LOGISTIC REGRESSION TRAINING
+      LOGISTIC REGRESSION TRAINING
                  |
                  v
-          MODEL EVALUATION
+           MODEL EVALUATION
                  |
                  v
-           TRAINED MODEL
+            TRAINED MODEL
                  |
                  v
-          STRESS PREDICTION
+           STRESS PREDICTION
 ```
 
 ### Model Training Process
@@ -525,13 +512,12 @@ Recall = \frac{TP}{TP+FN}
 F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 \]
 
-Where:
-
+**Where:**
 - TP = True Positives
 - FP = False Positives
 - FN = False Negatives
 
-**Evaluation Note:** Actual evaluation scores should be added after running the model evaluation. No accuracy or performance score is assumed in this README.
+> **Evaluation Note:** Add the actual evaluation scores after running the model evaluation. No accuracy or performance score is assumed in this README.
 
 ---
 
@@ -593,8 +579,8 @@ Make sure the following tools are installed:
 
 - [Python 3.10+](https://www.python.org/)
 - [Git](https://git-scm.com/)
-- MongoDB
-- Visual Studio Code or another code editor
+- [MongoDB](https://www.mongodb.com/)
+- [Visual Studio Code](https://code.visualstudio.com/) or another code editor
 
 ### 1. Clone the Repository
 
@@ -690,7 +676,7 @@ The backend will be available at:
 http://127.0.0.1:8000
 ```
 
-FastAPI interactive documentation:
+**FastAPI Interactive Documentation:**
 
 ```text
 http://127.0.0.1:8000/docs
