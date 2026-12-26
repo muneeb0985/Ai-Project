@@ -1,4 +1,3 @@
- 
 # 🧠 AI Student Stress Prediction & Recommendation System
 
 ### Machine Learning-Based Student Stress Classification and Well-Being Platform
@@ -13,7 +12,7 @@
 </p>
 
 <p align="center">
-  <strong>Machine Learning • Stress Classification • Student Assessment • Personalized Recommendations • Full-Stack Integration</strong>
+  <strong>Machine Learning • Stress Classification • Student Assessment • Recommendations • Full-Stack Development</strong>
 </p>
 
 ---
@@ -41,7 +40,7 @@
 
 ## 📖 Overview
 
-The **AI Student Stress Prediction & Recommendation System** is a machine learning-based application that analyzes academic, lifestyle, and personal factors to predict student stress levels.
+The **AI Student Stress Prediction & Recommendation System** is a machine learning-based application designed to analyze academic, lifestyle, and personal factors that may be related to student stress.
 
 The system uses a **Logistic Regression classification model** trained on a dataset containing more than **1,000 student records**.
 
@@ -52,16 +51,16 @@ It classifies student stress into four categories:
 - Moderate Stress
 - High Stress
 
-After generating a prediction, the application provides general recommendations based on the predicted category. These suggestions focus on areas such as time management, sleep routines, physical activity, and managing academic responsibilities.
+After generating a prediction, the application provides general recommendations based on the predicted stress category. These recommendations focus on time management, sleep habits, physical activity, relaxation, and academic responsibilities.
 
-The project combines machine learning, backend development, frontend development, database management, and user authentication in a single application.
+The project combines machine learning, backend development, frontend development, database management, and user authentication in one application.
 
 ### Key Highlights
 
 - 🧠 Machine learning-based student stress classification.
-- 📊 Dataset containing more than 1,000 student records.
+- 📊 Dataset containing 1,000+ student records.
 - 🎯 Four-class stress prediction using Logistic Regression.
-- 📋 Structured questionnaire for student assessment.
+- 📋 Structured student assessment questionnaire.
 - 💡 Recommendations based on predicted stress categories.
 - 🔐 JWT-based user authentication.
 - 🗄️ MongoDB integration for user information and assessment history.
@@ -76,10 +75,10 @@ The project combines machine learning, backend development, frontend development
 | Project Name | AI Student Stress Prediction & Recommendation System |
 | Category | Artificial Intelligence / Machine Learning |
 | Programming Language | Python 3.10+ |
-| Machine Learning Algorithm | Logistic Regression |
+| ML Algorithm | Logistic Regression |
 | Dataset | 1,000+ student records |
 | Prediction Type | Multi-Class Classification |
-| Prediction Categories | 4 Stress Categories |
+| Stress Categories | 4 |
 | Backend | FastAPI |
 | Frontend | Streamlit |
 | Database | MongoDB |
@@ -116,7 +115,7 @@ The submitted information is sent to the FastAPI backend, where it is processed 
 
 The model predicts one of four stress categories. Based on the prediction, the application provides relevant general recommendations.
 
-The system also uses JWT-based authentication and MongoDB to support user accounts and assessment history.
+The application also uses JWT-based authentication and MongoDB to manage user accounts and assessment history.
 
 ### Solution Pipeline
 
@@ -157,7 +156,7 @@ The system also uses JWT-based authentication and MongoDB to support user accoun
 
 ### 1. 🧠 Machine Learning-Based Stress Prediction
 
-The application uses a supervised machine learning model to classify student stress levels.
+The application uses supervised machine learning to classify student stress levels.
 
 **Capabilities:**
 - Logistic Regression classification.
@@ -172,7 +171,7 @@ The system collects information related to different aspects of student life.
 
 | Category | Assessment Factors |
 |---|---|
-| Academic | Daily study hours, assignment workload, examination pressure, perceived academic performance |
+| Academic | Daily study hours, assignment workload, examination pressure, academic performance |
 | Lifestyle | Sleeping hours, physical activity frequency, screen time |
 | Personal | Social support, financial concerns, living conditions |
 
@@ -275,7 +274,7 @@ The backend handles incoming requests, authentication, prediction processing, an
                             | API Requests
                             v
               +---------------------------+
-              |         FASTAPI           |
+              |          FASTAPI          |
               |                           |
               |   API Management          |
               |   Authentication          |
@@ -283,9 +282,9 @@ The backend handles incoming requests, authentication, prediction processing, an
               |   Database Operations     |
               +-------------+-------------+
                             |
-                  +---------+---------+
-                  |                   |
-                  v                   v
+                   +--------+--------+
+                   |                 |
+                   v                 v
         +--------------------+  +--------------------+
         | MACHINE LEARNING   |  |      MONGODB       |
         |                    |  |                    |
@@ -364,7 +363,7 @@ The application follows a sequence of steps to process student information and g
         Display Results in UI
                  |
                  v
-         Store Assessment
+          Store Assessment
                  |
                  v
           MongoDB Database
@@ -433,7 +432,7 @@ The predicted category is selected based on the highest probability.
           STUDENT DATASET
                  |
                  v
-             DATA LOADING
+              DATA LOADING
                  |
                  v
        DATA INSPECTION AND CLEANING
